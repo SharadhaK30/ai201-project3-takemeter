@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+.gradio/
+takemeter_model/
+confidence_calibration.csv
+test_predictions.csv

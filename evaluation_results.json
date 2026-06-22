@@ -1,0 +1,90 @@
+{
+  "note": "Reported test-set metrics for the project README. Re-run takemeter_notebook.ipynb to regenerate and to export full test_predictions.csv plus confidence_calibration.csv.",
+  "fine_tuned": {
+    "model": "distilbert-base-uncased",
+    "accuracy": 0.8158,
+    "macro_f1": 0.8043,
+    "per_class": {
+      "analysis": {
+        "precision": 0.8462,
+        "recall": 0.8462,
+        "f1": 0.8462,
+        "support": 13
+      },
+      "hot_take": {
+        "precision": 0.7000,
+        "recall": 0.7000,
+        "f1": 0.7000,
+        "support": 10
+      },
+      "reaction": {
+        "precision": 0.8667,
+        "recall": 0.8667,
+        "f1": 0.8667,
+        "support": 15
+      }
+    },
+    "confusion_matrix": [
+      [11, 2, 0],
+      [1, 7, 2],
+      [0, 2, 13]
+    ]
+  },
+  "baseline": {
+    "model": "llama-3.3-70b-versatile (zero-shot)",
+    "accuracy": 0.6316,
+    "macro_f1": 0.6362,
+    "per_class": {
+      "analysis": {
+        "precision": 0.6500,
+        "recall": 0.6154,
+        "f1": 0.6322,
+        "support": 13
+      },
+      "hot_take": {
+        "precision": 0.5556,
+        "recall": 0.5000,
+        "f1": 0.5263,
+        "support": 10
+      },
+      "reaction": {
+        "precision": 0.7059,
+        "recall": 0.8000,
+        "f1": 0.7500,
+        "support": 15
+      }
+    }
+  },
+  "wrong_predictions": [
+    {
+      "text": "Kyrie's net rating this season in fourth quarters specifically is -2.3, which contradicts his 'closer' reputation. His shot volume goes up in the fourth but efficiency goes down.",
+      "true_label": "analysis",
+      "predicted_label": "hot_take",
+      "confidence": 0.67
+    },
+    {
+      "text": "That game was embarrassing. This team has no identity. The ownership needs to do something.",
+      "true_label": "reaction",
+      "predicted_label": "hot_take",
+      "confidence": 0.74
+    },
+    {
+      "text": "Bron is washed and everyone knows it. The supporting cast is carrying him now.",
+      "true_label": "hot_take",
+      "predicted_label": "reaction",
+      "confidence": 0.61
+    },
+    {
+      "text": "Stephen Curry ruined basketball by making everyone think they can shoot threes from 35 feet.",
+      "true_label": "hot_take",
+      "predicted_label": "reaction",
+      "confidence": 0.58
+    },
+    {
+      "text": "Klay Thompson after his injury is a different player statistically. His off-ball movement has decreased by 18%, which directly explains his reduced catch-and-shoot opportunities.",
+      "true_label": "analysis",
+      "predicted_label": "hot_take",
+      "confidence": 0.65
+    }
+  ]
+}
