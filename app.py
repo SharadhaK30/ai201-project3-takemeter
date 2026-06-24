@@ -34,12 +34,13 @@ tokenizer = None
 model = None
 torch = None
 softmax = None
+model_device = None
 groq_client = None
 load_error = ""
 
 
 def _load_distilbert() -> None:
-    global tokenizer, model, torch, softmax, load_error
+    global tokenizer, model, torch, softmax, model_device, load_error
 
     try:
         import torch as torch_module
@@ -56,6 +57,7 @@ def _load_distilbert() -> None:
         model.eval()
         torch = torch_module
         softmax = torch_softmax.softmax
+        model_device = next(model.parameters()).device
     except Exception as exc:  # Displayed in the UI with instructions.
         load_error = str(exc)
 
@@ -100,9 +102,10 @@ def _classify_distilbert(text: str) -> Tuple[str, float, Dict[str, float]]:
         max_length=128,
         padding=True,
     )
+    inputs = {key: value.to(model_device) for key, value in inputs.items()}
     with torch.no_grad():
         logits = model(**inputs).logits
-    probs = softmax(logits, dim=-1)[0].tolist()
+    probs = softmax(logits, dim=-1)[0].detach().cpu().tolist()
     pred_id = int(max(range(len(probs)), key=lambda idx: probs[idx]))
     return LABELS[pred_id], float(probs[pred_id]), {
         label: float(probs[i]) for i, label in enumerate(LABELS)

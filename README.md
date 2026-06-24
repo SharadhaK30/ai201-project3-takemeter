@@ -4,7 +4,7 @@ A fine-tuned text classifier that evaluates discourse quality in r/nba posts, di
 
 **Colab notebook:** [Open `takemeter_notebook.ipynb` in Colab](https://colab.research.google.com/github/SharadhaK30/ai201-project3-takemeter/blob/main/takemeter_notebook.ipynb)
 
-**Live demo:** [TakeMeter Gradio app](https://a7ca3ef2b53a2fe5e2.gradio.live)
+**Live demo:** Run `gradio_live_demo.ipynb` after training to generate a fresh public `.gradio.live` link. Gradio share links are temporary and can expire.
 
 ---
 
@@ -240,9 +240,10 @@ After generating wrong predictions from the fine-tuned model, I pasted the list 
 
 ### Deployed Interface
 
-Live Gradio demo: [https://a7ca3ef2b53a2fe5e2.gradio.live](https://a7ca3ef2b53a2fe5e2.gradio.live)
+Completed in code. Run `gradio_live_demo.ipynb` after Section 3 finishes training to launch a fresh public Gradio link. The previous `a7ca3ef2b53a2fe5e2.gradio.live` link was temporary and may be expired/offline.
 
 The repo includes two interface paths:
+- `gradio_live_demo.ipynb` loads the saved `takemeter_model` folder and launches the public share link. This is the recommended live-demo path.
 - `takemeter_notebook.ipynb` Section 7 launches a Gradio interface directly from the fine-tuned DistilBERT model in the Colab runtime.
 - `app.py` launches a local Gradio interface using a saved `takemeter_model` folder. It no longer commits or requires a hardcoded API key. A Groq fallback is available only if `TAKEMETER_BACKEND=groq` and `GROQ_API_KEY` are set explicitly.
 
